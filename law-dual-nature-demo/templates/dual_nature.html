@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}双重本性理论可视化 - 法律AI实验室{% endblock %}
+{% block content%}
+<div class="row">
+    <div class="col-12">
+        <h1 class="text-center mb-4">双重本性可视化</h1>
+        <p class="lead text-center">可视化展示阿列克西理论中的[现实维度]与[理想维度]的互动与张力。</p>
+        <!--图表展示区-->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="card-title">现实维度分析</h5>
+                    </div>
+                    <div class="card-body">
+                        <!--为Plotly图标预留的容器-->
+                        <!-- 现实维度数据展示 -->
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="card-title">现实维度分析（数据示意）</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="data-visualization">
+                                        <div class="data-item">
+                                            <span class="label">立法程序：</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" style="width: 90%;">0.9</div>
+                                            </div>
+                                        </div>
+                                        <div class="data-item">
+                                            <span class="label">社会时效：</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" style="width: 70%;">0.7</div>
+                                            </div>
+                                        </div>
+                                        <div class="data-item">
+                                            <span class="label">司法遵从：</span>
+                                            <div class="progress">   
+                                                <div class="progress-bar" style="width: 80%;">0.8</div>
+                                            </div>
+                                        </div>
+                                        <div class="data-item">
+                                            <span class="label">历史背景：</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" style="width: 60%;">0.6</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="card-text mt-2"><small>通过进度条直观展示现实维度各要素的模拟权重。</small></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 理想维度数据展示 （结构相同，数据不同） -->
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="card-title">理想维度分析（数据示意）</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="data-visualization">
+                                        <div class="data-item">
+                                            <span class="label">道德正确：</span>
+                                            <div class="progress">
+                                                <div class="progress-bar bg-success" style="width: 80%;">0.8</div>
+                                            </div>
+                                        </div>
+                                        <div class="data-item">
+                                            <span class="label">正义性：</span>
+                                            <div class="progress">
+                                                <div class="progress-bar bg-success" style="width: 90%;">0.9</div>
+                                            </div>
+                                        </div>
+                                        <div class="data-item">
+                                            <span class="label">合理性：</span>
+                                            <div class="progress">
+                                                <div class="progress-bar bg-success" style="width: 70%;">0.7</div>
+                                            </div>
+                                        </div>
+                                        <div class="data-item">
+                                            <span class="label">人权保障：</span>
+                                            <div class="progress">
+                                                <div class="progress-bar bg-success" style="width: 90%;">0.9</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="card-text mt-2"><small>通过进度条直观展示理想维度各要素的模拟权重。</small></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>    
+    <!--交互控制区-->
+    <div class="row">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title">双重维度互动模拟</h5>
+            </div>
+            <div class="card-body">
+                <p>此处将放置调节滑块，并可视化输出结果。</p>
+                <!--预留交互组件位置-->
+                <div id="tension-simulator"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!--引入离线渲染器,但校园网暂不支持-->
+</script>
+{% endblock %}
+ 

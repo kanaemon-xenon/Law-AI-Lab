@@ -1,0 +1,46 @@
+<!-- templates/index.html -->
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<!-- 使用Bootstrap 5的新版hero组件 -->
+<div class="bg-primary text-white p-5 rounded-3 mb-4">  <!-- 新版样式 -->
+    <div class="container-fluid py-5">
+        <h1 class="display-4 fw-bold">{{ title }}</h1>
+        <p class="lead">{{ description }}</p>
+        <hr class="my-4">
+        <p>基于Flask构建的技术-法学融合研究平台</p>
+        <a class="btn btn-light btn-lg" href="{{ url_for('dual_nature') }}" role="button">
+            开始探索
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-3">  <!-- 添加了mb-3间距 -->
+        <div class="card h-100">  <!-- 使用卡片组件 -->
+            <div class="card-body">
+                <h3>📊 论证分析</h3>
+                <p class="card-text">可视化展示法律论证结构</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h3>⚖️ 双重本性</h3>
+                <p class="card-text">探索现实维度与理想维度的互动</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h3>🔧 技术驱动</h3>
+                <p class="card-text">用计算思维重新诠释法哲学</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}拉德布鲁赫公式模拟器 - 法理计算实验室{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <h1 class="text-center mb-4">⚖️ 拉德布鲁赫公式模拟器</h1>
+        <p class="text-center text-muted mb-4">调节滑块，观察法律有效性的变化，直观感受“极端不法非法”的思想。</p>
+
+        <div class="card p-4">
+            <!-- 道德性滑块 -->
+            <div class="mb-4">
+                <label for="moralSlider" class="form-label">道德正确性 (Moral Correctness): 
+                    <span id="moralValue" class="fw-bold">0.50</span>
+                </label>
+                <input type="range" class="form-range" min="0" max="1" step="0.01" value="0.5" id="moralSlider">
+            </div>
+
+            <!-- 实效性滑块 -->
+            <div class="mb-4">
+                <label for="efficacySlider" class="form-label">社会实效性 (Social Efficacy): 
+                    <span id="efficacyValue" class="fw-bold">0.50</span>
+                </label>
+                <input type="range" class="form-range" min="0" max="1" step="0.01" value="0.5" id="efficacySlider">
+            </div>
+
+            <!--- 显示结果的区域 -->
+            <div class="alert alert-info" role="alert">
+                <h4 class="alert-heading">计算结果</h4>
+                <p>法律有效性 (Legal Validity): <strong id="validityResult">0.00</strong></p>
+                <hr>
+                <p class="mb-0" id="reasonResult">请调节滑块以开始计算。</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log("页面加载完成，开始初始化...");
+
+        const moralSlider = document.getElementById('moralSlider');
+        const efficacySlider = document.getElementById('efficacySlider'); // 修正拼写: eficacy -> efficacy
+        const moralValue = document.getElementById('moralValue');
+        const efficacyValue = document.getElementById('efficacyValue');
+        const validityResult = document.getElementById('validityResult'); // 修正大小写: ValidityResult -> validityResult
+        const reasonResult = document.getElementById('reasonResult');
+
+        if (!moralSlider || !efficacySlider) {
+            console.error("错误：未找到滑块元素！");
+            return;
+        }
+        function calculateValidity() {
+            console.log("函数被调用！");
+            const moral = parseFloat(moralSlider.value);
+            const efficacy = parseFloat(efficacySlider.value);
+            moralValue.textContent = moral.toFixed(2);
+            efficacyValue.textContent = efficacy.toFixed(2);
+            fetch('/api/radbruch', {
+                method: 'POST',
+                headers:{
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    moral: moral,
+                    efficacy: efficacy
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('网络响应异常：' + response.status);
+                }
+                return response.json();
+            })
+            .then (data => {
+                validityResult.textContent = data.validity.toFixed(2);
+                reasonResult.textContent = data.reason;
+                console.log("接收数据", data);
+            })
+            .catch(error => {
+                console.error('Fetch错误', error);
+                reasonResult.textContent = '错误：' + error.message;
+            });
+        }
+        moralSlider.addEventListener('input', calculateValidity);
+        efficacySlider.addEventListener('input', calculateValidity);
+        calculateValidity();
+        console.log("初始化完成，事件监听器已绑定");
+    });
+</script>
+{% endblock %}             
